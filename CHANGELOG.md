@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- `python main.py` crashed on import: the modules had been uploaded flat in the repo root, but the code imports them from
+  `core/`, `memory/`, `tools/`, `ui/`, `voice/` and `api/`. They are back in those packages, unchanged.
+- Added the missing `config/config.py` (`load_config`) and `config/config.yaml`, which `main.py` and `docker-compose.yml`
+  expect. The YAML holds the defaults the code already used.
+- `main.py` creates `logs/` before opening `logs/aether.log`.
+- `docker-compose.yml` points `OLLAMA_HOST` at the `ollama` service, which also works on Linux.
+
+---
+
 ## [0.2.0] - 2026-06-29 — Genesis Superior Build
 
 ### Added

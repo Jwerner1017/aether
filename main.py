@@ -38,6 +38,7 @@ def print_banner():
 
 def setup_logging(config: dict):
     log_level = config.get("system", {}).get("log_level", "INFO")
+    Path("logs").mkdir(exist_ok=True)  # FileHandler below fails if the folder is missing (plain `python main.py`)
     logging.basicConfig(
         level=getattr(logging, log_level),
         format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",

@@ -12,7 +12,7 @@ services:
       - ./user_files:/app/user_files
       - ~/.ollama:/root/.ollama   # Share Ollama models if running locally
     environment:
-      - OLLAMA_HOST=http://host.docker.internal:11434   # Connect to local Ollama
+      - OLLAMA_HOST=http://ollama:11434   # The ollama service below (host.docker.internal does not resolve on Linux)
       - AETHER_CONFIG_PATH=/app/config/config.yaml
     depends_on:
       - ollama
